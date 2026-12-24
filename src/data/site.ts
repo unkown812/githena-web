@@ -40,6 +40,8 @@ export const PRIMARY_NAV: NavItem[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
+  { label: "Comparisons", href: "/comparisons", description: "Compare plans across competitors like Forkfolio, Devfolio Sync, SerisLab..." },
+  { label: "Analytics", href: "/analytics", description: "Portfolio-wide CI/CD & Dependabot alert rollups, custom health rules..." },
 ];
 
 export const FOOTER_COLUMNS = [
@@ -73,7 +75,7 @@ export const FOOTER_COLUMNS = [
   {
     heading: "Company",
     links: [
-      { label: "Early Access", href: "/contact" },
+      { label: "Early Access", href: "/workflow" },
       { label: "Security & OAuth", href: "/faq#security" },
       { label: "Status", href: "/workflow" },
       { label: "GitHub Integration", href: "/features" },

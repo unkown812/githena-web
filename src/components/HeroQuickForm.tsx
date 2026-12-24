@@ -36,9 +36,7 @@ export function HeroQuickForm() {
           background: "var(--bg-control)",
         }}
       >
-        <label htmlFor="hero-email" className="skip-link">
-          Work or developer email
-        </label>
+       
         <input
           id="hero-email"
           type="email"

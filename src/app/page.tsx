@@ -34,7 +34,6 @@ export default function HomePage() {
           </p>
 
           <div className={styles.heroActions}>
-            <HeroQuickForm />
             <Link href="/features" className="btn-secondary">
               Explore 10 Core Engines
             </Link>
@@ -282,7 +281,7 @@ export default function HomePage() {
             View all FAQs
           </Link>
         </div>
-        <FaqAccordion items={FAQ_ITEMS.slice(0, 4)} />
+        <FaqAccordion items={FAQ_ITEMS} />
       </section>
 
       {/* 7. CLOSING CTA BANNER */}
