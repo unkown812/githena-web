@@ -1,19 +1,61 @@
-import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, Layers, Sparkles } from "lucide-react";
 import { FAQ_ITEMS, STATS_ITEMS } from "@/data/githena";
+import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
-import { HeroQuickForm } from "@/components/HeroQuickForm";
+
 import { WorkspacePreview } from "@/components/WorkspacePreview";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import {
+  buildMetadata,
+  buildWebPageSchema,
+  buildFAQSchema,
+  renderJsonLdAll,
+  homeBreadcrumb,
+  buildBreadcrumbs,
+} from "@/lib/seo";
 import styles from "./home.module.css";
 
+const HOME_PAGE_FAQS = FAQ_ITEMS.filter(
+  (f) => f.category === "General" || f.category === "Security",
+);
+
+export const metadata: Metadata = buildMetadata({
+  title: `${SITE_CONFIG.name} — AI-Powered GitHub Command Center`,
+  description:
+    "Command your entire GitHub portfolio from one intelligent workspace. Githena brings custom folders, health monitoring, bulk operations, and AI architecture analysis to every repo you own. Start free with up to 25 repositories.",
+  path: "/",
+  type: "website",
+  images: [
+    {
+      url: "/image.png",
+      width: 1200,
+      height: 630,
+      alt: "Githena AI-powered GitHub command center hero",
+    },
+  ],
+});
+
 export default function HomePage() {
+  const breadcrumbs: { label: string; href: string }[] = [homeBreadcrumb];
+
   return (
     <div className="grid-frame">
+      {renderJsonLdAll([
+        buildWebPageSchema({
+          path: "/",
+          name: `${SITE_CONFIG.name} — Homepage`,
+          description:
+            "AI-powered GitHub command center for developers, open-source maintainers, and engineering teams managing multiple repositories at portfolio scale.",
+          breadcrumb: buildBreadcrumbs(breadcrumbs),
+        }),
+        buildFAQSchema(HOME_PAGE_FAQS),
+      ])}
+
       {/* 1. HERO SECTION */}
       <section className={styles.hero} aria-labelledby="home-hero-title">
         <Reveal>
@@ -119,7 +161,7 @@ export default function HomePage() {
               ))}
             </ul>
             <div>
-              <Link href="/features#sync" className="btn-secondary">
+              <Link href="/features/sync" className="btn-secondary">
                 <span>See Sync & Health</span>
                 <ArrowRight size={15} />
               </Link>
@@ -155,7 +197,7 @@ export default function HomePage() {
               accurate READMEs, and export editable Mermaid architecture maps.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-              <Link href="/features#diagrams" className="btn-secondary">
+              <Link href="/features/mermaid-diagrams" className="btn-secondary">
                 <Sparkles size={15} />
                 <span>Explore AI Engine</span>
               </Link>
@@ -194,7 +236,7 @@ export default function HomePage() {
               dry-run diff preview before touching GitHub.
             </p>
             <div>
-              <Link href="/features#bulk" className="btn-secondary">
+              <Link href="/features/bulk-operations" className="btn-secondary">
                 <Layers size={15} />
                 <span>Explore Bulk Engine</span>
               </Link>
@@ -281,7 +323,7 @@ export default function HomePage() {
             View all FAQs
           </Link>
         </div>
-        <FaqAccordion items={FAQ_ITEMS} />
+        <FaqAccordion items={HOME_PAGE_FAQS} />
       </section>
 
       {/* 7. CLOSING CTA BANNER */}

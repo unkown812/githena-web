@@ -2,16 +2,47 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { WorkflowStepper } from "@/components/WorkflowStepper";
+import {
+  buildMetadata,
+  buildWebPageSchema,
+  renderJsonLdAll,
+  buildBreadcrumbs,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How It Works & Architecture",
+const WORKFLOW_BREADCRUMBS = [
+  { label: "Home", href: "/" },
+  { label: "Workflow", href: "/workflow" },
+];
+
+export const metadata: Metadata = buildMetadata({
+  title: "How It Works & Architecture — Githena Workflow",
   description:
-    "See how Githena connects to GitHub via scoped OAuth, organizes repositories into smart folders, analyzes architecture, and executes safe bulk operations.",
-};
+    "See how Githena connects to GitHub via scoped OAuth, organizes repositories into smart folders, analyzes architecture, and executes safe bulk operations. Four non-destructive steps with dry-run protection.",
+  path: "/workflow",
+  type: "website",
+  images: [
+    {
+      url: "/image.png",
+      width: 1200,
+      height: 630,
+      alt: "Githena workflow and architecture overview",
+    },
+  ],
+});
 
 export default function WorkflowPage() {
   return (
     <div className="grid-frame">
+      {renderJsonLdAll([
+        buildWebPageSchema({
+          path: "/workflow",
+          name: "How It Works & Architecture — Githena",
+          description:
+            "Four-step Githena workflow: connect GitHub, organize folders, analyze architecture, execute bulk operations safely.",
+          breadcrumb: buildBreadcrumbs(WORKFLOW_BREADCRUMBS),
+        }),
+      ])}
+
       <section
         style={{
           padding: "64px 32px 48px",

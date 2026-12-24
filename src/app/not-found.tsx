@@ -1,9 +1,33 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import {
+  buildMetadata,
+  buildWebPageSchema,
+  renderJsonLdAll,
+} from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "404 — Page Not Found — Githena",
+  description:
+    "The page you're looking for doesn't exist. Return to the Githena command center or explore our features.",
+  path: "/404",
+  type: "website",
+  noIndex: true,
+});
 
 export default function NotFound() {
   return (
     <div className="grid-frame">
+      {renderJsonLdAll([
+        buildWebPageSchema({
+          path: "/404",
+          name: "404 — Page Not Found — Githena",
+          description:
+            "The requested page does not exist. Return to the Githena command center.",
+        }),
+      ])}
+
       <section
         className="graph-paper"
         style={{

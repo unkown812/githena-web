@@ -523,50 +523,99 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "what-is-githena",
     category: "General",
-    question: "How is Githena different from GitHub itself?",
+    question: "What is Githena?",
     answer:
-      "GitHub excels at managing one repository at a time—issues, pull requests, and code review. Githena sits as an intelligent portfolio layer on top of GitHub, giving you custom folders, cross-repo health monitoring, bulk operations, and AI architecture analysis across dozens or hundreds of repositories.",
+      "Githena is an AI-powered GitHub command center and repository management engine for developers, open-source maintainers, and engineering teams. It sits as an intelligent portfolio layer on top of GitHub, giving you custom folders, cross-repo health monitoring, bulk operations, AI architecture analysis, Mermaid diagram generation, and natural-language repository Q&A across dozens or hundreds of repositories.",
   },
   {
     id: "rename-github",
     category: "General",
     question: "Does organizing repos into Githena folders rename them on GitHub?",
     answer:
-      "No. Githena folders are non-destructive virtual workspaces. Your GitHub URLs, remotes, CI workflows, and clone paths remain completely untouched.",
+      "No. Githena folders are non-destructive virtual workspaces. Your GitHub URLs, remotes, CI workflows, and clone paths remain completely untouched. Folders exist only inside Githena.",
   },
   {
     id: "security-code",
     category: "Security",
     question: "Is my private source code used to train AI models?",
     answer:
-      "Never. Code context retrieved for architecture analysis, Mermaid diagram generation, or repository Q&A is processed strictly in-memory for your session and is never used for model training.",
+      "Never. Code context retrieved for architecture analysis, Mermaid diagram generation, or repository Q&A is processed strictly in-memory for your session and is never used for model training. Private repository files remain scoped to your OAuth session.",
   },
   {
     id: "oauth-scopes",
     category: "Security",
     question: "What GitHub permissions does Githena require?",
     answer:
-      "Read-only metadata and repository scopes are sufficient for syncing, health monitoring, and architecture Q&A. Write permissions are only requested if you choose to execute bulk metadata updates or open AI documentation pull requests.",
+      "Read-only metadata and repository scopes are sufficient for syncing, health monitoring, and architecture Q&A. Write permissions are only requested if you choose to execute bulk metadata updates or open AI documentation pull requests. You can review and revoke access at any time in your GitHub settings.",
   },
   {
     id: "mermaid-support",
     category: "AI & Diagrams",
     question: "What kinds of Mermaid diagrams can Githena generate?",
     answer:
-      "Githena generates system flowcharts, module dependency graphs, API request sequence diagrams, and multi-repo service maps. Every diagram can be previewed live and copied as clean Mermaid markdown.",
+      "Githena generates system flowcharts, module dependency graphs, API request sequence diagrams, and multi-repo service maps. Every diagram can be previewed live and copied as clean Mermaid markdown for your READMEs, wikis, and design docs.",
   },
   {
     id: "bulk-safety",
     category: "General",
     question: "How do bulk operations prevent accidental changes?",
     answer:
-      "Every bulk operation—such as archiving, updating topics, or changing visibility—runs through a dry-run preview first. You see the exact list of affected repositories and field diffs before confirming.",
+      "Every bulk operation—such as archiving, updating topics, or changing visibility—runs through a dry-run preview first. You see the exact list of affected repositories and field diffs before confirming. The rate-limit aware queue also reports per-repo status so nothing fails silently.",
   },
   {
     id: "billing-cancel",
     category: "Billing",
     question: "Can I start on Starter and upgrade or cancel anytime?",
     answer:
-      "Yes. Starter is free forever for up to 25 repositories. You can upgrade to Pro Command or Team at any time, switch between monthly and annual billing, or cancel without lock-in.",
+      "Yes. Starter is free forever for up to 25 repositories. You can upgrade to Pro Command or Team at any time, switch between monthly and annual billing, or cancel without lock-in. Your repository data remains intact after cancellation.",
+  },
+  {
+    id: "activity-digests",
+    category: "AI & Diagrams",
+    question: "What activity summaries does Githena produce?",
+    answer:
+      "Githena generates daily or weekly multi-repo release digests, clustering merged PRs, releases, and hotfixes by feature or bugfix. Summaries export as Markdown or Slack-ready briefs, keeping stakeholders and maintainers aligned without reading hundreds of commit messages.",
+  },
+  {
+    id: "documentation-prs",
+    category: "AI & Diagrams",
+    question: "Can Githena write documentation for my repositories?",
+    answer:
+      "Yes. Githena inspects package manifests, directory trees, and entry points to draft accurate READMEs, setup guides, and API overviews grounded in your actual repository files. It detects undocumented environment variables and scripts, then creates a pull request you can review and merge.",
+  },
+  {
+    id: "health-scorecards",
+    category: "General",
+    question: "What does the repository health scorecard check?",
+    answer:
+      "Every repository receives a transparent health breakdown covering CI pass rate, documentation completeness, license presence, commit recency, stale dependencies, failing workflows, missing READMEs, and unprotected branches. You get early warning flags for abandoned or drifting repos.",
+  },
+  {
+    id: "cross-repo-qa",
+    category: "AI & Diagrams",
+    question: "Can I ask questions across multiple repositories at once?",
+    answer:
+      "Yes. Githena's repository Q&A supports cross-repo queries across an entire folder. You can ask which services share a schema, where authentication is enforced, or how a webhook is validated, and get grounded answers linked to exact file paths and line numbers.",
+  },
+  {
+    id: "smart-folders",
+    category: "General",
+    question: "How do smart auto-grouping rules work?",
+    answer:
+      "Githena lets you build nested virtual workspaces grouped by client, stack, product, or lifecycle. Smart auto-grouping rules automatically sort repositories by topic, language, or prefix, so you never have to manually drag repos into folders as your portfolio grows.",
+  },
+  {
+    id: "pricing-starter",
+    category: "Billing",
+    question: "What is included in the free Starter plan?",
+    answer:
+      "The Starter plan is free forever and includes up to 25 synced GitHub repositories, custom folders and portfolio search, repository health scorecards, 10 AI repo Q&A queries per month, and Mermaid diagram preview and export.",
+  },
+  {
+    id: "team-enterprise",
+    category: "Billing",
+    question: "What does Team & Enterprise include that Pro does not?",
+    answer:
+      "Team & Enterprise adds shared organization folders and rules, cross-org GitHub Enterprise sync, role-based bulk operation approvals, audit logs and compliance exports, and dedicated onboarding with SLA support.",
   },
 ];
