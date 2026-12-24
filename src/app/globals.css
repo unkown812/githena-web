@@ -1,26 +1,329 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   GITHENA DESIGN SYSTEM — CSS CUSTOM PROPERTIES
+   Combines Lavender / Soft Purple Glassmorphism with Engineering-Paper Grid
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand & Accent */
+  --accent-primary: #7c6daa;
+  --accent-primary-hover: #675896;
+  --accent-lavender: #9b8ec4;
+  --accent-bright: #b6a8e2;
+  --accent-wash: rgba(155, 142, 196, 0.14);
+  --accent-wash-strong: rgba(124, 109, 170, 0.22);
+  --on-primary: #ffffff;
+  --link-color: #624fb3;
+
+  /* Light Mode Surfaces (#F5F3FF base) */
+  --bg-canvas: #f5f3ff;
+  --bg-surface: #ffffff;
+  --bg-soft: #ede9fe;
+  --bg-pill: #faf9ff;
+  --bg-control: rgba(124, 109, 170, 0.08);
+  --bg-control-hover: rgba(124, 109, 170, 0.14);
+  --glass-bg: rgba(245, 243, 255, 0.78);
+  --glass-card-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(124, 109, 170, 0.22);
+
+  /* Hairlines & Graph Paper */
+  --hairline: #dcd6f2;
+  --hairline-soft: #e7e2f8;
+  --hairline-strong: #bfb5e3;
+  --grid-line: rgba(124, 109, 170, 0.11);
+
+  /* Typography Ink */
+  --ink: #161129;
+  --ink-body: #2d2647;
+  --ink-muted: #5e557c;
+  --ink-subtle: #7c729c;
+
+  /* Semantic */
+  --status-healthy: #0d9488;
+  --status-healthy-bg: rgba(13, 148, 136, 0.12);
+  --status-warn: #d97706;
+  --status-warn-bg: rgba(217, 119, 6, 0.12);
+  --status-error: #dc2626;
+
+  /* Layout */
+  --container-max: 1240px;
+  --nav-height: 68px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+}
+
+[data-theme="dark"] {
+  --accent-primary: #9b8ec4;
+  --accent-primary-hover: #b3a6dc;
+  --accent-lavender: #b8ace0;
+  --accent-bright: #c9bff0;
+  --accent-wash: rgba(155, 142, 196, 0.16);
+  --accent-wash-strong: rgba(155, 142, 196, 0.26);
+  --on-primary: #0d0a18;
+  --link-color: #c4b5fd;
+
+  --bg-canvas: #090711;
+  --bg-surface: #110e1d;
+  --bg-soft: #171328;
+  --bg-pill: #1b162f;
+  --bg-control: rgba(155, 142, 196, 0.12);
+  --bg-control-hover: rgba(155, 142, 196, 0.2);
+  --glass-bg: rgba(13, 10, 24, 0.78);
+  --glass-card-bg: rgba(23, 19, 40, 0.72);
+  --glass-border: rgba(155, 142, 196, 0.22);
+
+  --hairline: #27213e;
+  --hairline-soft: #1e1931;
+  --hairline-strong: #3d345e;
+  --grid-line: rgba(155, 142, 196, 0.08);
+
+  --ink: #f5f3ff;
+  --ink-body: #e2dcf8;
+  --ink-muted: #a69cc7;
+  --ink-subtle: #8277a6;
+
+  --status-healthy: #2dd4bf;
+  --status-healthy-bg: rgba(45, 212, 191, 0.14);
+  --status-warn: #fbbf24;
+  --status-warn-bg: rgba(251, 191, 36, 0.14);
+  --status-error: #f87171;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-urbanist), "Google Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==========================================================================
+   BASE & ACCESSIBILITY
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-urbanist), "Google Sans", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* Skip link for keyboard accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--accent-primary);
+  color: var(--on-primary);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   ENGINEERING-PAPER HAIRLINE GRID & GLASSMORPHISM UTILITIES
+   ========================================================================== */
+
+.grid-frame {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  border-inline: none;
+  background-color: var(--bg-surface);
+}
+
+.section-rule {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.graph-paper {
+  background-color: var(--bg-soft);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Adaptive filter for white-on-transparent brand PNGs */
+.brand-logo-adaptive {
+  filter: brightness(0) saturate(100%) opacity(0.88);
+  transition: filter 200ms ease;
+}
+
+[data-theme="dark"] .brand-logo-adaptive {
+  filter: none;
+}
+
+/* Monospace Eyebrow with Blinking Cursor */
+.eyebrow-mono {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background-color: var(--accent-primary);
+  animation: cursor-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.18;
+  }
+}
+
+/* Segmented Brand Rule */
+.segmented-rule {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    var(--accent-lavender) 35%,
+    #c4b5fd 68%,
+    #38bdf8 100%
+  );
+}
+
+/* ==========================================================================
+   BUTTON PRIMITIVES
+   ========================================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 43px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 43px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--hairline-strong);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-control-hover);
+  border-color: var(--accent-lavender);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out-expo),
+    transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.reveal-up[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .eyebrow-cursor {
+    animation: none;
+  }
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none;
+  }
 }
