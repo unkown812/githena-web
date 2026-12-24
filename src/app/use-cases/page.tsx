@@ -3,17 +3,49 @@ import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { USE_CASES } from "@/data/githena";
+import { USE_CASE_NAV } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
+import {
+  buildMetadata,
+  buildWebPageSchema,
+  renderJsonLdAll,
+  buildBreadcrumbs,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Use Cases & Solutions",
+const USE_CASES_BREADCRUMBS = [
+  { label: "Home", href: "/" },
+  { label: "Use Cases", href: "/use-cases" },
+];
+
+export const metadata: Metadata = buildMetadata({
+  title: "Use Cases & Solutions — Githena",
   description:
-    "How open-source maintainers, engineering teams, and agencies use Githena to organize, audit, and automate multi-repository GitHub portfolios.",
-};
+    "How open-source maintainers, engineering teams, agencies, and personal developers use Githena to organize, audit, and automate multi-repository GitHub portfolios.",
+  path: "/use-cases",
+  type: "website",
+  images: [
+    {
+      url: "/image.png",
+      width: 1200,
+      height: 630,
+      alt: "Githena use cases by role",
+    },
+  ],
+});
 
 export default function UseCasesPage() {
   return (
     <div className="grid-frame">
+      {renderJsonLdAll([
+        buildWebPageSchema({
+          path: "/use-cases",
+          name: "Use Cases & Solutions — Githena",
+          description:
+            "Solutions for open-source maintainers, engineering teams, agencies, and personal developers managing multi-repo GitHub portfolios.",
+          breadcrumb: buildBreadcrumbs(USE_CASES_BREADCRUMBS),
+        }),
+      ])}
+
       <section
         style={{
           padding: "64px 32px 48px",
@@ -49,6 +81,45 @@ export default function UseCasesPage() {
             and governance workflow.
           </p>
         </Reveal>
+      </section>
+
+      <section
+        style={{
+          padding: "40px 32px",
+          borderBottom: "1px solid var(--hairline)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "16px",
+        }}
+      >
+        <h2 style={{ margin: 0, fontSize: "1.7rem", fontWeight: 600 }}>
+          Choose your role
+        </h2>
+        <p style={{ margin: 0, color: "var(--ink-muted)", maxWidth: "52ch" }}>
+          Each role has specific challenges. Find the one that matches yours and
+          see how Githena solves it.
+        </p>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: "12px",
+            width: "100%",
+            maxWidth: "700px",
+          }}
+        >
+          {USE_CASE_NAV.map((uc) => (
+            <Link
+              key={uc.href}
+              href={uc.href}
+              className="btn-secondary"
+              style={{ width: "100%", textAlign: "center" }}
+            >
+              {uc.label}
+            </Link>
+          ))}
+        </div>
       </section>
 
       {USE_CASES.map((uc, idx) => (

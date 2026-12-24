@@ -3,16 +3,47 @@ import { Mail, ShieldCheck, Terminal } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
+import {
+  buildMetadata,
+  buildWebPageSchema,
+  renderJsonLdAll,
+  buildBreadcrumbs,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Early Access",
+const CONTACT_BREADCRUMBS = [
+  { label: "Home", href: "/" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const metadata: Metadata = buildMetadata({
+  title: "Contact & Early Access — Githena",
   description:
-    "Request early access to Githena, schedule a Team & Enterprise walkthrough, or reach out to our engineering support team.",
-};
+    "Request early access to Githena, schedule a Team & Enterprise walkthrough, or reach out to our engineering support team. hello@githena.dev",
+  path: "/contact",
+  type: "website",
+  images: [
+    {
+      url: "/image.png",
+      width: 1200,
+      height: 630,
+      alt: "Githena contact and early access",
+    },
+  ],
+});
 
 export default function ContactPage() {
   return (
     <div className="grid-frame">
+      {renderJsonLdAll([
+        buildWebPageSchema({
+          path: "/contact",
+          name: "Contact & Early Access — Githena",
+          description:
+            "Request early access to Githena or schedule a Team & Enterprise walkthrough.",
+          breadcrumb: buildBreadcrumbs(CONTACT_BREADCRUMBS),
+        }),
+      ])}
+
       <section
         style={{
           padding: "64px 32px 48px",
@@ -86,7 +117,7 @@ export default function ContactPage() {
               </h2>
             </div>
             <p style={{ margin: "0 0 6px", color: "var(--ink-muted)", fontSize: "0.9rem" }}>
-              General & onboarding:{" "}
+              General & onboarding:{ " "}
               <a href={`mailto:${SITE_CONFIG.email}`} style={{ color: "var(--link-color)" }}>
                 {SITE_CONFIG.email}
               </a>

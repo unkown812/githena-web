@@ -1,17 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FAQ_ITEMS } from "@/data/githena";
 import { FaqExplorer } from "@/components/FaqExplorer";
 import { Reveal } from "@/components/Reveal";
+import {
+  buildMetadata,
+  buildWebPageSchema,
+  buildFAQSchema,
+  renderJsonLdAll,
+  buildBreadcrumbs,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ & Documentation",
+const FAQ_BREADCRUMBS = [
+  { label: "Home", href: "/" },
+  { label: "FAQ", href: "/faq" },
+];
+
+export const metadata: Metadata = buildMetadata({
+  title: "FAQ & Documentation — Githena",
   description:
-    "Answers about Githena GitHub OAuth permissions, private code privacy, Mermaid architecture diagrams, bulk operation dry-runs, and pricing.",
-};
+    "Answers about Githena GitHub OAuth permissions, private code privacy, Mermaid architecture diagrams, bulk operation dry-runs, pricing, and billing.",
+  path: "/faq",
+  type: "website",
+  images: [
+    {
+      url: "/image.png",
+      width: 1200,
+      height: 630,
+      alt: "Githena FAQ and documentation",
+    },
+  ],
+});
 
 export default function FaqPage() {
+  const pageFAQs = FAQ_ITEMS.map((f) => ({
+    question: f.question,
+    answer: f.answer,
+  }));
+
   return (
     <div className="grid-frame">
+      {renderJsonLdAll([
+        buildWebPageSchema({
+          path: "/faq",
+          name: "FAQ & Documentation — Githena",
+          description:
+            "Answers about Githena GitHub OAuth permissions, private code privacy, Mermaid diagrams, bulk operations, pricing, and billing.",
+          breadcrumb: buildBreadcrumbs(FAQ_BREADCRUMBS),
+        }),
+        buildFAQSchema(pageFAQs),
+      ])}
+
       <section
         id="security"
         style={{
