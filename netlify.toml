@@ -1,0 +1,44 @@
+# Netlify Configuration
+
+This file configures Vercel deployment for **githena-web**.
+
+## Build & Publish
+
+- Next.js build (`next build`) publishes to `public/`.
+- Deploy to Vercel at `https://githena.dev`.
+
+## Routes
+
+All static routes are indexable via Next.js `buildWebPageSchema`. New pages added to `page.tsx` / `layout.tsx` automatically appear under `/`.
+
+## Redirects
+
+- Root redirect: `/health-check-repositories` → `https://githena.dev/health-monitoring` (placeholder; adjust as needed).
+
+## Output Path
+
+- Production output directory: `public/`.
+
+## Headers
+
+- Favicon served from `public/favicon.ico`.
+
+## Plugins
+
+- Lucide icons (`lucide-react@^1.96.0`).
+
+## Environment Variables
+
+Set secrets in Vercel env vars (not committed):
+
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_...` | Public API endpoints |
+
+## Secrets
+
+No sensitive data stored locally. All credentials managed via Vercel secret store.
+
+---
+
+*Generated 2026-12-25*
