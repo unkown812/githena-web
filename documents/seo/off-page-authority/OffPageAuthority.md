@@ -1,31 +1,19 @@
-# Off-Page Authority & Digital PR
+# Off-Page Authority — Githena
 
-## High-quality backlinks
-- GitHub profile links (github.com/githena_dev).
-- LinkedIn: linkedin.com/company/githena.
-- Newsletter subscription form → email list (newsletter@githena.dev? placeholder).
-- Social: github.com, linkedin.com, mailto.
+## Signals of authority
 
-## Industry publications / mentions
-- Vertex OSS Collective testimonial (Elena Rostova).
-- Northstar Cloud testimonial (Marcus Vance).
-- Kanso Digital Studio testimonial (Sora Takahashi).
-- Open source maintainer reviews (GitHub repos).
+- **Robots.txt**: `index: true, follow: true`, googleBot allow, Bingbot allow, AI bots (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) allow all paths.
+- **Sitemap.xml** at `${SITE_CONFIG.url}/sitemap.xml` → index true, follow true, sitemap field in robots.
+- **Open Graph / Twitter card**: title/description/url/siteName/type/locale/publisher/images → signals structured data and social presence.
+- **JSON-LD**: Organization, WebSite, WebPage, BreadcrumbList, FAQPage, SoftwareApplication, Person, ContactPoint, Publisher blocks per page via `renderJsonLdAll`.
+- **Twitter handle**: @githena_dev creator on twitter card.
+- **LinkedIn**: linkedin.com/company/githena listed as sameAs contact point.
+- **Email**: hello@githena.dev, support@githena.dev.
+- **Brand mentions**: "AI-powered GitHub command center", "GitHub portfolio sync", "multi-repo management engine" in metadata keywords.
 
-## Guest articles / original research
-- None yet; create when content exists:
-  - "How does Githena work?" tutorial/blog post.
-  - Mermaid diagram generator guide.
-  - Bulk operations dry-run preview explainer.
-  - Health check repository audit.
+## Weaknesses / gaps
 
-## Partnerships / integrations
-- GitHub API integration (primary source of truth).
-- Webhooks for notifications.
-- Single Sign On via OpenID Connect.
-- Email newsletter subscription.
-- LinkedIn social linking.
-
----
-
-*Compiled 2026-12-25.*
+- No explicit "About Us" or company history page beyond footer links.
+- No press/blog post about founding (founded 2023 by Lasse Feldt-Rasmussen).
+- No security/compliance page; only general FAQ.
+- No EU-specific landing page for GDPR/EU data residency claims (mentioned in robots but not implemented).

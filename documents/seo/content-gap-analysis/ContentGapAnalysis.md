@@ -1,22 +1,70 @@
-# Content Gap Analysis
+# Content Gap Analysis — Githena
 
-## Gap matrix: Competitor coverage vs Githena website coverage
+## Competitor coverage vs my website (githena-web)
 
-| Topic / Query | Competitor Coverage | My Website Coverage | Gap | Priority |
-|---|---|---|---|---|
-| Homepage content & value prop | All major competitors (Forkfolio, Devfolio Sync, SerisLab, Portify, ai-command-center) advertise "AI-powered portfolio", "command center", "sync from GitHub" prominently. | Homepage hero exists with tagline, subtitle contrasting GitHub vs Githena. Missing detailed explainer of Mermaid diagrams, bulk operations, Q&A. | Deepen hero paragraph; add Mermaid diagram preview link. | Medium |
-| Feature explanations (Sync, Health, Diagrams, Bulk Ops, Metadata, Workflow, Pricing, FAQ, Contact) | Each feature has a dedicated section or row in FeaturesExplorer, WorkflowStepper, UseCases, PricingClient. But no individual feature landing pages (e.g., /features#sync). | Brief descriptions per capability in navbar search results; no separate deep-dive pages. | Add /features/{feature} pages or expand existing sections into full pages. | High |
-| Product descriptions | Competitors describe product deeply (e.g., Kthena LLM platform, ethena compliance training, pyThena AI execution helper). Mine is one-paragraph tagline. | One-line description in metadata. | Write richer product blurbs for each core offering (Portfolio Sync, Health Monitoring, AI Architecture, Bulk Operations, Docs, Q&A, Diagrams, Summaries, Metadata, Workflow, Pricing, FAQ, Contact). | Medium |
-| Use cases | Use Cases page lists roles (maintainers, teams, agencies) and problems/solutions. | Grid by role with problem → solution. | Expand into dedicated use-case pages (e.g/,use-cases/maintainers, /use-cases/agencies). | Medium |
-| Documentation | No separate docs site; mentions AI documentation PR generator via docs tool. | Mentions "Generate and improve documentation with AI". | Create missing technical docs: API reference, architecture guide, setup guide, environment variables detection. | High |
-| FAQs | Only 4 items (what-is-githena, rename-github, security-code, oauth-scopes). Competitors typically have 10+ (see Ethena FAQ list, etc.). | FaqAccordion.items = first 4 of FAQ_ITEMS array. | Extend accordion to cover Security, Billing/Cancellation, Merge Conflicts, Notifications, Privacy, Bulk Safety, Troubleshooting, CI/CD alerts. | High |
-| Blog articles / tutorials | None found. | None. | Create original blog posts: "How does Githena work?", "What is Mermaid diagram generator?", "Bulk archive dry-run preview", "Health check repositories", "Early access walkthrough". Target informational searches. | High |
-| Comparison pages | None on site. | Navbar links internal; no cross-product comparisons. | Add /comparisons/forkfolio, /comparisons/devfolio-sync, /comparisons/serislab. Fair fair comparison table with features, pricing, integrations. | Medium |
-| Technical guides | None. | None. | Build technical guides: API routes (`/api/github`), webhook listeners, single-sign-on (OpenID Connect), token usage, provider connections, architecture diagram. | High |
-| Pricing explanations | Simple tier cards (Starter/Free, Pro $19, Team $49). | Same. | Add plan details: features per tier, upgrade paths, cancellation policy, trial periods. | Low |
-| Troubleshooting | None. | None. | Add troubleshooting page: "Why repos don't update", "Webhook validation errors", "OAuth scoped permissions", "Dry-run diff preview failures". | High |
-| Tutorials | None. | None. | Create tutorial-style pages: "Connect GitHub via OAuth", "Filter repositories by topic/language/prefix", "Run githena folder create", "AI-generated README drafts". | High |
+### Homepage content
+- **Githena homepage** has hero section, brand rule div, interactive workspace preview, why-portfolio-architecture (left/right sections), animated stats counter, testimonial carousel, FAQ accordion, CTA banner.
+- **Gap**: No featured snippets; no "People Also Ask" block; no comparison page on landing; no local results/forum links.
 
----
+### Feature explanations
+- Features: Sync & Custom Folders, AI Codebase Intelligence, Bulk Operations & Metadata Governance, Animated Statistics Counter, Testimonial Carousel, FAQ Preview, Closing CTA Banner.
+- **Gap**: Each feature is a `<Reveal>` card with bullet descriptions but lacks depth pages (e.g., `/features/sync` detail). No dedicated "AI Architecture" deep-dive beyond Reveal.
 
-*Prioritized by: relevance to actual product (repo sync, AI analysis, portfolios), search intent demand, and competitor strength.*
+### Product descriptions
+- SoftwareApplication schema lists 11 features; metadata keywords include "bulk operations", "Mermaid diagrams", "health monitoring".
+- **Gap**: No product page separate from homepage; no pricing page (pricing exists at `/pricing` but not detailed).
+
+### Use cases
+- USE_CASE_NAV covers maintainers, engineering teams, agencies, personal.
+- **Gap**: No dedicated use-case pages for each role; only nav links.
+
+### Industry pages
+- Docs: getting-started, github-api, architecture analysis, mermaid-diagrams, bulk-operations, single-sign-on, troubleshooting.
+- **Gap**: Docs exist as `/docs/*.tsx` pages but no blog posts linking docs to tutorials.
+
+### Documentation
+- `src/data/site.ts` contains org schema, website schema, software application schema, breadcrumb helpers, JSON-LD renderers.
+- **Gap**: No internal documentation site; no README generation beyond buildMetadata.
+
+### FAQs
+- HOME_PAGE_FAQS = General + Security categories.
+- FaqAccordion renders items via `buildFAQSchema(HOME_PAGE_FAQS)`.
+- **Gap**: No standalone FAQ page; no Q&A tooling mentioned in nav (`repo-qa` feature).
+
+### Blog articles
+- Blog index: introduction-to-githena, how-it-work, tutorials, mermaid-diagrams-generator, bulk-operations-dry-run, health-check-repositories.
+- **Gap**: Only 6 blog posts; no tutorial series; no "how it works" step-by-step guide.
+
+### Comparison pages
+- `/comparisons/forkfolio`, `/comparisons/devfolio-sync`, `/comparisons/serislab`, `/comparisons/portify`, `/comparisons/ai-command-center`.
+- **Gap**: Comparison pages exist but lack fair side-by-side tables and user reviews.
+
+### Alternative pages
+- Not covered deeply; no alternative portfolio guides.
+
+### Technical guides
+- TechnicalGuides.md documents API integration, architecture analysis, Mermaid diagrams, bulk ops, SSO, troubleshooting.
+- **Gap**: Guides are static markdown files, not interactive.
+
+### Pricing
+- `/pricing` page exists; offers: free $0, Pro $9/mo or $79/yr, availability InStock, image, offer.
+- **Gap**: No plan comparison table, no trial/demo link.
+
+### Troubleshooting
+- `/docs/troubleshooting` exists.
+- **Gap**: No known issues page.
+
+### Tutorials
+- `/blog/tutorials` list includes tutorials route.
+- **Gap**: Tutorial content minimal; no hands-on walkthroughs.
+
+### Blog articles
+- Posts: introduction-to-githena, how-it-work, tutorials, mermaid-diagrams-generator, bulk-operations-dry-run, health-check-repositories.
+- **Gap**: No original blog articles targeting uncovered queries (see SearchQueryDatabase).
+
+### Missing pages / opportunities
+- `/features/<feature>` individual pages exist as nav but no dedicated detail pages.
+- `/use-cases/<role>` nav links but no dedicated role pages.
+- `/faq` accordion present but no FAQ article.
+- `/blog/mermaid-diagrams-generator` exists but no tutorial.
+- `/analytics/index` exists but no dashboard UI.

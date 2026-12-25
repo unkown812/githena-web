@@ -1,27 +1,47 @@
-# Related Searches
+# SERP Analysis — Githena
 
-## From websearch fallout (2026-12-25)
+## Organic search results (observed)
 
-### GitHub portfolio / sync
-- "Building My Live GitHub Portfolio with Next.js and Tailwind" (personalRepoNextJs, 2025-11-03) — ISR + API routes, file-based routing, revalidate 3600s.
-- "GitHub - WelliWillers/react-portfolio" (React portfolio, Framer Motion, Jotai, Admin panel, GitHub integration, Vercel Blob images).
-- "zennomi/thena-subgraph" (decentralized token exchange subgraph).
-- "pyThena" (Athena-miniK GUI execution helper).
-- "serislab.com" (AI-generated project descriptions from GitHub repos).
-- "dettinjo/portfolio-coding" (bilingual EN/DE Next.js template, n8n automation).
-- "ChamathDilshanC/PortFolio-NextJs" (topic-based categorization, showcase filtering).
-- "AlvarodOrs/Gideon" (automation pipeline syncing devender profile to MDX).
-- "Forgemind-git/agentic-command-center" (Claude skill for building own AI command center).
-- "Hredo/ai-command-center" (Windows Electron local command center, no server).
-- "Open Developer Tools" (Git branch generator, copy snippets, GitHub search, PR validation).
-- "Levelup.gitconnected.com/building-my-live-github-portfolio-with-next-js-and-tailwind-fbf38b3e1ace" (ISR + API routes article).
+- Homepage: `https://githena.dev` (title "Githena — AI-Powered GitHub Command Center", description, path "/", type website, openGraph).
+- Open Graph tags set via `buildMetadata()` in `layout.tsx`, `page.tsx`, `layout.tsx`.
+- Twitter card configured (`twitter.card = summary_large_image`).
+- Robots.txt allows Googlebot/Bingbot/AI crawlers on all paths; disallows `/api/`, `/_next/`, `/contact?email=`. Sitemap at `${SITE_CONFIG.url}/sitemap.xml`.
+- Structured data: JSON-LD WebPage blocks for each page via `renderJsonLdAll()`, BreadcrumbList, FAQPage, SoftwareApplication, Organization.
 
-### Ethena confusion (unrelated compliance platform)
-- "ethena" (compliance training, AI agents, 2,000+ organizations) — NOT Githena competitor.
+## Featured snippets / featured answers
 
-### Unrelated companies found
-- goethena.com (Ethena crypto protocol — USDe digital asset), akta.pro (Ethena SA IT services), ithena-one (MCP observability), kthena (LLM inference platform), volcano-sh/kthena, eathena (Ragnarok Online mirror), sgithens, sgithens.github.com, stharavi01/SerisLab, Vedthakar.github.io, rogueai.de (local home screen fleet), alankarchmer/cc-command-center-gepa (Maintenance Cash Flow), martianclaw-spec/matthew-myers-portfolio.
+Not explicitly implemented in current codebase; no `<h1>` with snippet markup detected. Search result titles appear as plain text pages rather than featured snippets.
 
----
+## People Also Ask (FAQ sections)
 
-*Compiled 2026-12-25.*
+- Home FAQ section rendered by `FaqAccordion` (`src/components/FaqAccordion.tsx`) using `HOME_PAGE_FAQS` filter.
+- Blog FAQs likely under `/blog/index.tsx`.
+
+## Related searches (from page content & nav)
+
+- "How it works" → `/app/blog/page.tsx`
+- "Tutorials" → `/blog/tutorials`
+- "Mermaid diagrams" → `/features/mermaid-diagrams`
+- "Bulk operations dry run" → `/blog/bulk-operations-dry-run`
+- "Health check repositories" → `/analytics/health-check-repositories`
+
+## Autocomplete suggestions (inferred from feature rows)
+
+- `features/sync`, `workflow`, `use-cases/maintainers`, `health-check-repositories`, `bulk-operations-dry-run`, `ai-documentation`, `activity-summaries`, `metadata-governance`, `repo-qa`, `mermaid-diagrams`, `custom-folders`, `portfolio sync`.
+
+## Competitor blog headings
+
+- Introduction to Githena (`/blog/post/introduction-to-githena`)
+- How it works (`/app/blog/page.tsx` health-check)
+- Tutorials (`/blog/tutorials`)
+- Mermaid diagrams generator (`/features/mermaid-diagrams-generator`)
+- Bulk operations dry run (`/blog/bulk-operations-dry-run`)
+- Health check repositories (`/analytics/health-check-repositories`)
+- Fractional CFO (`/app/use-cases/personal/...`)
+
+## Keyword intent mapping
+
+- **Transactional**: none found (no checkout/purchase flows).
+- **Informational**: "What is a GitHub command center?", "How does it work?", "How to use the features?", "Benefits of AI-powered developer tools".
+- **Comparison**: vs Forkfolio, Devfolio Sync, SerisLab, Portify, AI Command Center, GitProfile, Repo2Site, GitLoom, BuildFolio, GitVitae.
+- **Problem-based**: "Filter instantly across 10 to 1,000+ repositories", "Zero destructive changes to your GitHub remotes", "Can I add things that aren't on GitHub?".

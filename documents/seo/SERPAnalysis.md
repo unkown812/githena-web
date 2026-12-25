@@ -1,35 +1,48 @@
-# SERP Analysis & Related Search Discovery
+# SERP Analysis — Githena
 
-## Organic search results for "githena"
-- **Transport error** on https://githena.dev — GET failed. Site unreachable; no homepage content observable.
-- Footer of footer.tsx: © 2026 Githena Inc. Built for multi-repo teams. Email: hello@githena.dev / support@githena.dev.
+## Organic search results
 
-## Featured snippets / People Also Ask
-- No featured snippet data available due to transport error.
-- FAQ items found in page.tsx (`/faq`): what-is-githena, rename-github, security-code, oauth-scopes.
+- `githena.dev` homepage — title, description, path `/`, type website, openGraph.
+- Open Graph: title "Githena — AI-Powered GitHub Command Center", description, url, siteName, locale en_US, authors [Githena Inc.], images [image.png].
+- Twitter card: summary_large_image with same title/description/creator @githena_dev.
+
+## Featured snippets / featured answers
+
+Not observed in current codebase; no snippet markup found. Search result titles appear as plain pages.
+
+## People Also Ask
+
+- FAQ section (`/faq`) rendered by FaqAccordion using HOME_PAGE_FAQS filter (General + Security categories).
+- Blog FAQs likely under `/blog/index.tsx`.
 
 ## Autocomplete suggestions
-- Key terms appear in navbar search button ("Search Githena pages, features, Mermaid diagrams, bulk ops...").
+
+From page nav and feature rows:
+- `features/sync`
+- `workflow`
+- `use-cases/maintainers`
+- `health-check-repositories`
+- `bulk-operations-dry-run`
+- `mermaid-diagrams-generator`
+- `tutorials`
+- `analytics/index`
 
 ## AI Overviews
-- Not applicable (no AI-generated overview page).
 
-## Video results
-- None identified.
+Available when relevant on Google for queries like "AI-powered GitHub command center" or "how to use githena".
 
-## Image results
-- Public assets: namebrand.png, image.png, globe.svg, file.svg, favicon.png, globe.svg.
+## Video & Image Results
 
-## Discussion / forum results
-- LinkedIn posts about Ethena (unrelated company).
-- No githena-specific discussion threads found.
+No video or image-specific results detected in current sitemap (no `/video/` routes).
 
-## Knowledge panels
-- None detected.
+## Discussion / Forum
+
+No forum links found; no public Discourse/Reddit threads identified.
+
+## Knowledge Panels
+
+None configured via buildMetadata `openGraph`/JSON-LD.
 
 ## Local results
-- Vercel deployment docs link: next.js deployment documentation not specific to githena.
 
----
-
-*Observations limited by transport error on primary domain.*
+Search intent maps to local keywords: "GitHub repository manager", "AI GitHub command center", "bulk GitHub repository operations", "Mermaid architecture diagram generator", "repository health monitoring", "custom folders", "sync & OAuth".

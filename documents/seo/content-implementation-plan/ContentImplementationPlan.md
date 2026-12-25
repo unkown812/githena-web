@@ -1,73 +1,75 @@
-# Content Implementation Plan
+# Content Implementation Plan — Githena
 
-## Existing pages optimized (low effort)
-- Home page hero: add Mermaid diagram preview link, expand "Why Githena" section.
-- Features page: add individual feature deep-dives or links to /features/{feature}.
-- Workflow page: keep 4 steps; add terminal output display.
-- Pricing page: keep tier cards; add plan detail table.
+## Existing pages optimized (current state)
 
-## New search landing pages (high priority)
-- `/blog/introduction-to-githena`
-- `/blog/how-it-work`
-- `/blog/mermaid-diagrams-generator`
-- `/blog/bulk-operations-dry-run-preview`
-- `/blog/health-check-repositories`
+- Homepage: hero section, brand rule div, interactive workspace preview, why-portfolio-architecture rows, animated stats counter, testimonial carousel, FAQ accordion, CTA banner.
+- Feature cards: sync, health-monitoring, bulk-operations, AI architecture, repo Q&A, mermaid-diagrams, AI documentation, activity summaries, metadata governance.
+- Stats grid with AnimatedCounter per feature.
+- TestimonialCarousel for "Built for multi-repo builders".
+- FAQ accordion via `FaqAccordion` with HOME_PAGE_FAQS filter.
 
-## Documentation content (high priority)
-- API reference guide (`/docs/api/github`)
-- Setup guide (`/docs/setup`)
-- Environment variables detection guide
-- Architecture analysis guide (`/docs/architecture`)
-- Single sign-on guide (`/docs/single-sign-on`)
-- Token usage guide (`/docs/token-usage`)
+## New pages to create
 
-## FAQs (high priority)
-- Extend `FaqAccordion` with full items:
-  - What is Githena?
-  - Does organizing repos into Githena folders rename them on GitHub? (answer: no, virtual workspaces)
-  - Is my private source code used to train AI models? (never)
-  - What GitHub permissions does Githena require? (read-only metadata + optional write for bulk updates)
-  - How do bulk operations prevent accidental changes? (dry-run preview first)
-  - Can I start on Starter and upgrade/cancel anytime? (yes)
-  - Merge conflicts / notifications / privacy
-  - Troubleshooting common issues
+### 1. Feature detail pages (`/features/<feature>`)
+- `/features/ai-architecture` — AST parsing, dependency graphs, module coupling.
+- `/features/bulk-operations` — dry-run preview & audit log.
+- `/features/health-monitoring` — CI/CD rollups, Dependabot alerts, scorecards.
+- `/features/custom-folders` — virtual folders by client/stack/lifecycle.
+- `/features/sync` — OAuth sign-in, incremental delta sync.
+- `/features/mermaid-diagrams` — flowcharts, sequence diagrams, module graphs.
+- `/features/repo-qa` — natural-language questions w/ file-and-line citations.
+- `/features/metadata-governance` — spreadsheet editor, topic taxonomy, license checks.
+- `/features/activity-summaries` — daily/weekly changelogs & digests.
+- `/features/ai-documentation` — README & CONTRIBUTING PR generation.
+- `/features/metadata-governance` (already nav link).
 
-## Comparison pages (medium priority)
-- Create `/comparisons/forkfolio`, `/comparisons/devfolio-sync`, `/comparisons/serislab`, `/comparisons/portify`.
+### 2. Use-case pages (`/use-cases/<role>`)
+- `/use-cases/maintainers`
+- `/use-cases/engineering-teams`
+- `/use-cases/agencies-consultants`
+- `/use-cases/personal`
 
-## Blog articles (high priority)
-- Write original posts targeting informational queries:
-  - "How does Githena work?"
-  - "What is a Mermaid architecture diagram generator?"
-  - "How to use the githena quick-search modal"
-  - "Best practices for repository health monitoring"
+### 3. Documentation pages
+- `/docs/getting-started`
+- `/docs/github-api`
+- `/docs/architecture`
+- `/docs/mermaid-diagrams`
+- `/docs/bulk-operations`
+- `/docs/single-sign-on`
+- `/docs/troubleshooting`
 
-## Tutorials (high priority)
-- Add step-by-step guides:
-  - Connect GitHub via OAuth
-  - Filter repositories by topic/language/prefix
-  - Run githena folder create
-  - AI-generated README drafts
+### 4. Blog articles (tutorials)
+- `/blog/tutorials` → expand into individual tutorials:
+  - Introduction to Githena
+  - How it works
+  - Mermaid diagrams generator
+  - Bulk operations dry run
+  - Health check repositories
 
-## Internal linking opportunities
-- Navbar → features#sync, #health, #diagrams, #bulk, #workflow, #use-cases, #pricing, #faq, #contact — already linked.
-- Footer links → social (github.com, linkedin.com), mailto email.
-- Sitemap maps PRIMARY_NAV entries under SITE_CONFIG.url — correct.
-- Add cross-link from UseCases grid to specific case pages (e.g., agencies, teams, maintainers).
+### 5. Comparison pages (fair comparisons)
+- `/comparisons/forkfolio`
+- `/comparisons/devfolio-sync`
+- `/comparisons/serislab`
+- `/comparisons/portify`
+- `/comparisons/ai-command-center`
+- `/comparisons/portify` etc.
 
-## Metadata updates
-- OpenGraph title/description/url/siteName present in layout.tsx.
-- JSON-LD injected in body script.
-- Twitter card summary_large_image present.
-- Keywords array updated in metadata (GitHub repository manager, AI GitHub command center, etc.).
-- robots.txt sitemap.xml configured.
+### 6. FAQ page
+- `/faq` (exist as accordion; build separate FAQ schema via `buildFAQSchema(HOME_PAGE_FAQS)`).
 
-## Technical improvements
-- Replace `next/image` src="/image.png" with dynamic image generation where possible.
-- Add `revalidate: 3600` ISR for homepage (already set).
-- Ensure dark mode persistence syncs to <html data-theme="..."> (already implemented).
-- Fix company link in footer (currently points to /contact instead of workflow/status/gitHub Integration) — update FOOTER_COLUMNS[Company] href.
+### 7. Troubleshooting page
+- `/docs/troubleshooting`
 
----
+### 8. Pricing page
+- `/pricing` exists; flesh out plan table and trial/demo links.
 
-*Prioritized: High = gaps that directly affect discoverability & user intent; Medium = structural completeness.*
+## Internal linking priorities
+
+- Blog post → feature docs, docs, analytics.
+- Nav items → internal anchors via `featureAnchor()`, `useCaseAnchor()`.
+- Footer platform links → Features nav.
+- FAQ accordion → FAQ article.
+
+## Feasibility
+
+All new pages are Server Components (Next.js 16) using existing `renderJsonLdAll`, `buildWebPageSchema`, `buildFAQSchema`, `buildOrganizationSchema`. No new server-side logic needed beyond adding route handlers in `page.tsx` / `layout.tsx`.

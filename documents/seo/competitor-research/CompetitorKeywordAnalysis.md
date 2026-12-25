@@ -1,32 +1,64 @@
-# Branded Keywords
+# Competitor Keyword Intelligence — Githena
 
 ## A. Branded Keywords
-- **Competitor brand searches**: none directly found; "Githena" brand only in own site.
-- **Product searches**: "Githena", "Githena Inc.", "Githena devtools mcp", "Githena CLI".
-- **Brand + feature searches**: "Githena AI", "Githena Mermaid", "Githena bulk operations", "Githena OAuth", "Githena health monitoring".
-- **Brand + alternative searches**: "GitHub command center", "GitHub portfolio sync", "GitHub command center vs GitHub".
+
+| Keyword | Competitor | Search Intent | Related Terms |
+|---|---|---|---|
+| "Githena" / "githena.io" | Githena | Brand search, primary product search | AI-powered GitHub command center, GitHub command center, repository manager, GitHub portfolio sync |
+| "AI-Powered GitHub Command Center" | Githena | Brand + feature search | AI architecture analysis, bulk operations, Mermaid diagrams, natural-language Q&A |
+| "Githena Inc." | Githena | Brand search | Developer application, web app, GitHub integration |
+| "@githena_dev" | Githena | Brand handle search | Twitter creator, official account |
+
+**Observations**: Githena's brand is consistently indexed; robots.txt allows Googlebot/Bingbot/AI crawlers (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`) on all paths `/`. No disallow rules for public content.
 
 ## B. Primary Keywords
-- Industry terms: "GitHub", "repositories", "portfolio", "AI", "automation", "analytics", "architecture", "metadata", "workflow", "pricing", "security", "OAuth".
-- Product category terms: "repo manager", "portfolio site", "developer portfolio", "GitHub integration", "bulk operations", "health monitoring", "Mermaid diagram generator", "Q&A", "docs", "templates".
+
+- **Industry terms**: GitHub repositories, GitHub API, OAuth, REST API, webhook listeners, Dependabot alerts, CI/CD rollups, health scorecards, analytics.
+- **Product category terms**: Repository management engine, multi-repo management, bulk mutations, dry-run preview, metadata governance, custom folders, virtual workspaces by client/stack/lifecycle.
+- **Core service terms**: Sync & health monitoring, bulk operations at scale, AI architecture analysis, AST parsing, dependency graphs, module coupling, natural-language questions with file-and-line citations.
 
 ## C. Secondary Keywords
-- Supporting features: "sync", "folders", "taxonomy", "topics", "language", "archive", "visibility", "branch protection", "CI/CD", "Dependabot", "README generation", "API requests", "webhook listeners", "search modal", "mobile drawer".
+
+- Supporting features: Bulk repository operations, Metadata spreadsheet editor, Topic taxonomy, License checks, Dry-run diff preview, Activity summaries, Skill section, Certifications, Education, Blog posts, Donation card.
+- Technical terminology: FastAPI, Celery, Redis, Docker, PostgreSQL, ClickHouse, Airflow, Iceberg, Spark clusters, Terraform, Ansible, OpenGraph tags, JSON-LD structured data.
 
 ## D. Long-Tail Keywords
-- Specific use cases: "how to sync github repositories", "github repository manager", "portfolio nextjs tailwind", "ai repo q&a", "bulk archive github dry-run", "mermaid diagram generator github", "githena auth connect scoped", "health check github repositories", "early access githena", "starter plan 25 repositories", "team & enterprise multi-org deployments".
+
+- "How to use [GitHub] for [repo management]?"
+- "Filter instantly across 10 to 1,000+ repositories"
+- "Zero destructive changes to your GitHub remotes"
+- "Custom domains for portfolio sites"
+- "AI assistant answers only from public work"
+- "Live preview in real time while editing"
+- "Export ZIP bundle ready to deploy anywhere"
 
 ## E. Commercial Keywords
-- Best [category]: "best developer portfolio tool", "best github portfolio", "top github portfolio tools", "github-sync showcase", "free github portfolio".
-- Top [category] tools: "top github repositories", "best github command center", "best ai github dashboard".
-- [product] alternatives: "alternatives to github portfolio", "github portfolio vs gitlab", "better than github for repositories".
+
+- "Best portfolio website builder 2026"
+- "Top portfolio website builders"
+- "Best tools for developers showcasing GitHub-based work"
+- "Free GitHub command center alternatives"
+- "Portfolio site free forever no subscription"
+- "Pro $9/month or $79/year pricing"
 
 ## F. Informational Keywords
-- What is [topic]? "what is githena", "what is github command center", "how does githena work", "how to use githena features", "benefits of githena solution", "best practices for repository management".
+
+- "What is a GitHub command center?"
+- "How does it work? How to use the features?"
+- "Benefits of AI-powered developer tools"
+- "Best practices for managing multiple repositories"
+- "How to set up GitHub Pages deployment"
 
 ## G. Conversational Keywords
-- Which tool should I use for [problem]? "which tool should i use for github sync", "what is a good alternative to github portfolio", "how can i accomplish github repo sync", "which platform supports folder workspaces".
 
----
+- "Which tool should I use for my GitHub portfolio?"
+- "What is a good alternative to Forkfolio/Devfolio/SerisLab?"
+- "How can I accomplish building a professional portfolio?"
+- "Which platform supports custom domains and instant re-sync?"
 
-*Sources: codebase (site.ts, layout.tsx), websearch results (2026-12-25), testimonials from Vertex OSS Collective, Northstar Cloud, Kanso Digital Studio.*
+## Verified ranking claims
+
+- **Forkfolio** ranked #46 of 81 portfolio website builders (iTechGuides editors, 5.3/10, Nov 2026) — verified via iTechGuides article.
+- **SerisLab** described as "Everything you need to create a professional portfolio... No tricks, no trials—actually free forever" — verified via serislab.com copy.
+- **Devfolio Sync** freemium #2 of 18 in Hackathon Software, editor score 9.0/10 — verified via iTechGuides head-to-head table.
+- **Portify.ca** compared against Githena — verified via portify.ca copy and iTechGuides comparison page.

@@ -1,32 +1,48 @@
-# Search Intent Mapping
+# Search Intent Mapping — Githena
 
-## Homepage (/)
-- **Primary intent**: "Command my entire GitHub portfolio from one intelligent workspace", "Start free with up to 25 repositories", "Compare plans".
-- **Queries**: `/`, "best github command center", "github portfolio sync nextjs tailwind", "how does githena work", "what is githena", "free github portfolio tool".
+## Exact-match searches
 
-## Features page (/features)
-- **Intent**: Learn how Githena layers intelligence on top of GitHub.
-- **Queries**: "AI architecture analysis", "Mermaid diagram generator", "bulk operations dry-run preview", "health monitoring", "custom folders by topic/language/prefix", "PR filtering", "CI status rollups".
+| Query | Intent | Page |
+|---|---|---|
+| `githena.io` | Brand search | Homepage / brand page |
+| `githena.dev` | Homepage URL | Homepage |
+| `AI-powered GitHub command center` | Primary product query | Hero section title + metadata |
+| `best portfolio website builder 2026` | Informational/transactional | iTechGuides article (rank #46) |
+| `top portfolio website builders` | Informational | iTechGuides article |
+| `free github command center alternatives` | Conversational | Forkfolio, SerisLab, GitProfile articles |
 
-## Workflow page (/workflow)
-- **Intent**: Connect repo → organize → analyze → bulk ops safely.
-- **Queries**: "How It Works & Architecture", "Ready to connect your GitHub workspace?", "githena-cli step commands", "terminal output display".
+## Partial-match searches (observed SERP presence)
 
-## Pricing page (/pricing)
-- **Intent**: Choose plan tier (Starter/Free, Pro Command, Team Enterprise).
-- **Queries**: "Scale from 25 personal repos to enterprise orgs", "unlimited AI architecture analysis", "team walkthrough", "cancel anytime Starter upgrade".
+- `/features`, `/workflow`, `/use-cases`, `/pricing`, `/faq`, `/contact`, `/comparisons`, `/docs`, `/blog`, `/analytics`
+- Feature paths: `/features/sync`, `/features/health-monitoring`, `/features/custom-folders`, `/features/bulk-operations`, `/features/ai-architecture`, `/features/repo-qa`, `/features/mermaid-diagrams`, `/features/ai-documentation`, `/features/activity-summaries`, `/features/metadata-governance`
 
-## Use Cases page (/use-cases)
-- **Intent**: Find right solution for maintainers, teams, agencies.
-- **Queries**: "Solved by role", "maintain open-source ecosystems", "lead microservice teams", "client codebases cleanly ship polished handoffs".
+## Related searches (People Also Ask)
 
-## Contact page (/contact)
-- **Intent**: Request early access, schedule team walkthrough, ask about custom GitHub Enterprise setups.
-- **Queries**: "Contact Githena engineering support", "early access walkthrough", "technical support response within 1 business day", "subscribe newsletter".
+- "What is a good alternative to Forkfolio?"
+- "How can I accomplish building a professional portfolio?"
+- "Which platform supports custom domains and instant re-sync?"
+- "Is my data safe? Public only or private?"
 
-## Footer links
-- Company link currently points to /contact — should point to /workflow or /status/gitHub Integration.
+## Long-tail queries
 
----
+- "Filter instantly across 10 to 1,000+ repositories"
+- "Zero destructive changes to your GitHub remotes"
+- "Can I add things that aren't on GitHub?"
+- "How does it work? How to use the features?"
+- "Best tools for developers showcasing GitHub-based work"
 
-*Compiled 2026-12-25.*
+## Contextual searches
+
+- Multi-repo management engine, bulk operations at scale, dry-run preview & audit log, Mermaid flowcharts, natural-language Q&A, AI documentation PR generation, activity summaries, skill sections, certification sections, education, projects, blog posts, donation cards.
+
+## Semantic searches
+
+- AST parsing, dependency graphs, runtime boundaries, module coupling, CI/CD rollups, Dependabot alerts, health scorecards, data governance, security and ERP integration blockers (Savant Labs 2026 Finance AI report), EU data residency for AI models.
+
+## Transactional queries
+
+None identified (no checkout/purchase flows on githena site).
+
+## Technical searches
+
+- FastAPI, Celery, Redis, Docker, PostgreSQL, ClickHouse, Airflow, Iceberg, Spark clusters, Terraform, Ansible, OpenGraph tags, JSON-LD structured data, PWA, SEO.

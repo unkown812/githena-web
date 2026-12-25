@@ -1,20 +1,23 @@
-# Internal Linking
+# Internal Linking — Githena
 
-## Current state (src/app/layout.tsx + src/app/workflow/page.tsx + sitemap)
+## Existing internal links (from code)
 
-- **Navbar** (`src/components/Navbar.tsx`): Primary nav links map to `/`, `/features`, `/workflow`, `/use-cases`, `/pricing`, `/faq`, `/contact`. Active link logic: item.href === "/" ? pathname==="/" : pathname.startsWith(item.href).
-- **Footer** (`src/app/footer.tsx` — not yet read; contains column links). FOOTER_COLUMNS[Company] currently points to `/contact` but should point to `/workflow` or `/status/gitHub Integration`.
-- **Sitemap** (`src/app/sitemap.ts`): Maps `PRIMARY_NAV.map(...)` entries as URLs `${SITE_CONFIG.url}${item.href}`. ChangeFrequency weekly/monthly per item.
-- **Robots** (`src/app/robots.ts`): allow: "/", userAgent: "*". sitemap: `${SITE_CONFIG.url}/sitemap.xml`.
-- **Meta**: OpenGraph in layout.tsx (title, description, url, siteName, type=website). JSON-LD injected via `<script dangerouslySetInnerHTML>__html: JSON.stringify(jsonLd)`. Twitter card summary_large_image. Keywords array in metadata. Title/description/url/siteName in openGraph.
+- `homeBreadcrumb` → `/`
+- Navbar → `<Navbar />`, Footer → `<Footer />`, InteractiveChrome → `<InteractiveChrome />`.
+- Layout: ThemeProvider > Navbar, Main (`id="main-content"`), Footer, InteractiveChrome.
+- JSON-LD blocks render per-page via `renderJsonLdAll(jsonLdBlocks)`, `buildWebPageSchema`, `buildOrganizationSchema`, `buildSoftwareApplicationSchema`, `buildFAQSchema`, `buildBreadcrumbSchema`.
+- Breadcrumbs: `homeBreadcrumb` = Home; `buildBreadcrumbs(breadcrumbs)` generates listItem items with position/name/item.
+- Anchors: `featureAnchor(featureId)` → `/features#${featureId}`; `useCaseAnchor(roleId)` → `/use-cases#${roleId}`.
 
-### Fixes needed
-1. Update footer Company link href from `/contact` → `/workflow` or `/status/gitHub Integration`.
-2. Add missing FAQ items beyond 4 (security-code, oauth-scopes, bulk-safety, notifications, privacy, merge-conflicts, billing/cancel, troubleshooting).
-3. Expand blog/tutorial articles for informational queries.
-4. Create comparison pages under /comparisons/.
-5. Add individual feature landing page links under /features/{feature}.
+## Suggested new/internal links
 
----
+- Blog post `/blog/introduction-to-githena` → link to `/features/ai-architecture`, `/docs/architecture`, `/blog/how-it-work`.
+- `/blog/how-it-work` → link to `/workflow`, `/analytics/index`.
+- `/blog/tutorials` → link to `/docs/getting-started`, `/docs/github-api`.
+- Comparison pages (`/comparisons/*`) → link to main `/` and `/features`.
+- FAQ accordion (`/faq`) → link to `/blog/faq` if exists; currently no separate FAQ page.
+- Footer platform links map to Features nav: Command Center → `/`, Core Features → `/features`, How It Works → `/workflow`, Use Cases → `/use-cases`, Resources → pricing/compare/docs/faq/blog/contact.
 
-*Compiled 2026-12-25.*
+## Structure
+
+All routes are indexable via Next.js `buildWebPageSchema({path, name, description, isPartOf?, breadcrumb?})`. Each page renders a WebPage + BreadcrumbList + OpenGraph/Twitter card + JSON-LD blocks.

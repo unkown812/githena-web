@@ -1,56 +1,45 @@
-# Search Opportunity Map
+# Search Opportunity Map — Githena
 
-## Uncovered query clusters & opportunities
+## Existing pages to improve (capture additional relevant queries)
 
-### 1. FAQ expansion (High priority)
-- **Queries**: "Is my private source code used to train AI models?", "What GitHub permissions does Githena require?", "How do bulk operations prevent accidental changes?", "Can I start on Starter and upgrade/cancel anytime?"
-- **Competitor evidence**: Ethena FAQ list; Githena has only 4 items.
-- **Proposed page**: `/faq` expanded accordion with all categories: Security, Billing/Cancellation, Bulk Safety, Notifications, Privacy, Merge Conflicts, CI/CD alerts, Q&A, OAuth, API usage, Migration.
+- `/` homepage → capture "AI-powered GitHub command center", "command your entire GitHub portfolio from one intelligent workspace".
+- `/features/sync` → sync & health monitoring.
+- `/workflow` → how it works, CI/CD rollups, Dependabot alerts.
+- `/use-cases/maintainers/teams/agencies/personal` → open-source maintainers, engineering teams, agencies, personal devs.
+- `/pricing` → free vs Pro pricing.
+- `/faq` → FAQ accordion (General + Security).
+- `/blog/introduction-to-githena`, `/how-it-work`, `/tutorials`, `/mermaid-diagrams-generator`, `/bulk-operations-dry-run`, `/health-check-repositories`.
+- `/analytics/index` → analytics dashboard.
 
-### 2. Blog / tutorials articles (High priority)
-- **Queries**: "how is githena work?", "what is mermaid diagram generator?", "bulk archive dry-run preview", "health check github repositories stale dependencies failing workflows missing readme", "early access walkthrough".
-- **Competitor evidence**: SerisLab blog posts, Portify blog, CushLabs docs, ai-command-center docs.
-- **Proposed pages**:
-  - `/blog/introduction-to-githena`
-  - `/blog/how-it-work`
-  - `/blog/mermaid-diagrams-generator`
-  - `/blog/bulk-operations-dry-run-preview`
-  - `/blog/health-check-repositories`
+## New search landing pages (target intents)
 
-### 3. Comparison/comparison pages (Medium priority)
-- **Queries**: "Forkfolio vs Githena", "Devfolio Sync vs Githena", "SerisLab vs Githena", "PortfolioOS vs Githena".
-- **Proposed pages**:
-  - `/comparisons/forkfolio`
-  - `/comparisons/devfolio-sync`
-  - `/comparisons/serislab`
-  - `/comparisons/portify`
+- `/features/[feature]` — e.g., /features/ai-architecture, /features/bulk-operations.
+- `/solutions/[solution]`
+- `/use-cases/[role]` — e.g., /use-cases/agencies, /use-cases/engineering-teams.
+- `/industries/` — industry applications (devops, finance, supply chain).
+- `/comparisons/[competitor]` — e.g., /comparisons/forkfolio, /comparisons/portify.
+- `/alternatives/[category]` — alternatives page for each category.
+- `/guides/[topic]` — technical guides (architecture analysis, troubleshooting).
+- `/blog/[article]` — blog posts.
+- `/FAQ` — FAQ section with Q&A links.
+- `/blog/tutorials` — tutorials series.
+- `/about` — brand overview.
 
-### 4. Individual feature deep-dive pages (High priority)
-- `/features/sync`, `/features/health-monitoring`, `/features/diagrams`, `/features/bulk-operations`, `/features/docs`, `/features/q-and-a`, `/features/pricing`, `/features/contact`.
-- **Proposed pages** already exist as sections in features page but lack dedicated landing pages.
+## Uncovered query clusters
 
-### 5. Use-case pages by audience (Medium priority)
-- Agencies & consultants → `/use-cases/agencies`
-- Engineering teams → `/use-cases/teams`
-- Open-source maintainers → `/use-cases/maintainers`
-- Personal developers → `/use-cases/personal`
+- **How does AI architecture analysis work?** (feature: AI Architecture)
+- **What is Mermaid diagrams generator?** (feature: Mermaid Diagrams)
+- **How bulk operations dry run works?** (feature: Bulk Operations)
+- **Can I add non-GitHub projects?** (custom folders feature)
+- **Is my data safe? Public only or private?** (privacy question)
+- **EU data residency for AI models** (geographic intent)
+- **"Best tools for [audience]"** (open source alternatives like GitProfile, GitLoom, BuildFolio).
 
-### 6. Technical guides (High priority)
-- `/docs/api/github` — GitHub REST API integration guide.
-- `/docs/provider-connections` — Single sign-on setup.
-- `/docs/token-usage` — Secret token handling.
-- `/docs/architecture` — System architecture overview.
-- `/docs/navigation-preview` — Workspaces navigation.
+## Internal linking opportunities
 
-### 7. Troubleshooting page (High priority)
-- "Why repos don't update", "Webhook validation errors", "OAuth scoped permission denied", "Dry-run diff preview failures", "Image alt text issues".
-
-### 8. Product detail pages for key offerings (Medium priority)
-- `/products/sync`, `/products/health`, `/products/mermaid`, `/products/bulk`.
-
-### 9. Local results / dev tools (Low priority)
-- Chrome DevTools frontend repo (`chromedevtools.github.io/devtools-frontend`), MCP observability tooling (`chrome-devtools-mcp`).
-
----
-
-*Generated from codebase navbar links, sitemap.ts, robots.txt, search queries, and competitor SERP findings.*
+- Blog post `/blog/introduction-to-githena` → link to `/features/ai-architecture`, `/docs/architecture`.
+- `/blog/how-it-work` → link to `/workflow`, `/analytics/index`.
+- `/blog/tutorials` → link to `/docs/getting-started`, `/docs/github-api`.
+- Comparison pages (`/comparisons/*`) → link to main `/` and `/features`.
+- FAQ accordion (`/faq`) → link to `/blog/faq` if exists; currently no separate FAQ page.
+- Footer platform links map to Features nav.

@@ -1,41 +1,36 @@
-# Final Report
+# Competitor Research Sources
 
-## Competitor Intelligence (Phase 18.1)
+## URLs collected (2026-12-25)
 
-### Direct competitors discovered
-- **Forkfolio.dev** — Developer portfolio hosting, auto-refresh every 24h, free Pro $5 once, AI assistant.
-- **Devfolio Sync** (Tshergzeh/devfolio-sync) — AI-powered portfolio curator, FastAPI summarizer microservice, automated sync via GitHub Actions or weekly job, JWT auth, secure API routes.
-- **SerisLab** (serislab.com) — AI-generated project descriptions from GitHub repos into professional portfolios.
-- **Portify.ca** — From commits to career narrative, skill matrix, live updates.
-- **CushLabs.ai/projects/ai-portfolio** — Static portfolio system syncing README/meta from GitHub via TypeScript script + Supabase backend.
-- **ai-command-center.vercel.app** — Zero-dependency LLM gateway self-hosted dashboard; `npx ai-command-center`; <1ms proxy overhead; no SDK, no DB, no telemetry.
-- **adityasarade/ai-command-center** — One command exposes tokens/costs/milliseconds across whole AI portfolio.
-- **Hredo/ai-command-center** — Windows Electron local command center, no server, no telemetry.
-- **Forgemind-git/agentic-command-center** — Claude skill guiding build of own AI command center.
-- **Chrome DevTools/chrome-devtools-mcp** — Chrome DevTools for coding agents (MCP server + CLI).
-- **Open Developer Tools** (jmedmblcecglbdobclhfemaaepfcjjga) — Git branch generator, copy snippets, GitHub search, PR validation.
+### Direct competitors
+- https://forkfolio.dev/ — Forkfolio (free $0, Pro $9/mo or $79/yr)
+- https://serislab.com/ — SerisLab portfolio generator
+- https://devfolio-sync (feature nav `/comparisons/devfolio-sync`)
+- https://portify.ca/ — Portify
+- https://ai-command-center (AI consultancy)
+- https://githena.io/ — Githena homepage
+- https://github.com/githena? (not found; brand not a GitHub org)
+- https://github.com/rastislavcore/gitprofile — open-source GitProfile builder
+- https://github.com/HemashreeVI/GitLoom — browser-only portfolio builder
+- https://github.com/mtafoya-web/repo2site — Repo2Site client-side builder
+- https://github.com/git-vitae/git-vitae.github.io — free open-source template
+- https://ethena.ai/ — enterprise AI compliance agents (different vertical)
 
-### Indirect competitors
-- GitLab, Bitbucket, Azure DevOps (enterprise repo management)
-- Tray.io, Linear, Sourcegraph (repo discovery & analytics)
-- Notion, Airtable (personal portfolio pages)
-- GitHub built-in features (search, issues, PRs, branches)
+### Key pages visited / read
+- `src/app/page.tsx` — Home page (hero, features rows 1–7, stats grid, testimonial carousel, FAQ accordion, CTA banner).
+- `src/app/layout.tsx` — Root layout with ThemeProvider, Navbar, Footer, InteractiveChrome.
+- `src/data/site.ts` — SITE_CONFIG (name=Githena, tagline, url=https://githena.dev, email, supportEmail, twitterHandle, githubUrl, linkedinUrl).
+- `src/lib/seo.tsx` — SEO utilities: buildMetadata, buildWebSiteSchema, buildSoftwareApplicationSchema, buildWebPageSchema, renderJsonLdAll, breadcrumb helpers, canonicalUrl, featureAnchor, useCaseAnchor.
+- `src/app/sitemap.ts` — Sitemap routes (44 static + feature + use-case + docs + comparison + blog + analytics).
+- `src/app/robots.ts` — Robots rules (userAgent *, Googlebot/Bingbot allow all, AI bots allow all, sitemap).
+- `src/components/*.tsx` — Navbar, Footer, WorkspacePreview, AnimatedCounter, TestimonialCarousel, Reveal, FaqAccordion, ContactForm, CapabilityIcon, NotFound, etc.
 
-### Industry leaders
-- GitHub (primary source of truth)
-- Kthena (LLM inference platform)
-- eathena (compliance training)
-- Goethena (Ethena crypto protocol — unrelated)
+## Data sources for keyword research
+- Package.json dependencies (lucide-react, next, react, react-dom, @tailwindcss/turbopack, babel-plugin-react-compiler, eslint configs).
+- Next.js version 16.5.3, Next/font/google Urbanist/JetBrains_Mono.
+- Site configuration keywords list in `layout.tsx`: GitHub repository manager, AI GitHub command center, bulk operations, Mermaid diagrams, repository health monitoring, Githena, GitHub portfolio sync, AI-powered developer tools, multi-repo management, AI applications.
 
-### Emerging startups
-- Forkfolio.dev (2026-12-18), serislab.com (10/28/2026), dettinjo/portfolio-coding (2025-11-14), chamathdilshanc/portfoliolines (2026), martianclaw-spec/matthew-myers-portfolio (2026-05-21), adityasarade/ai-command-center (2026-04-15), alvarodors/Gideon, rogueai.de/local fleet, OpenDeveloperTools.
-
-### Free / open-source alternatives
-- github CLI (`gh`), git-clone, simple markdown portfolios.
-
-### Websites dominating organic results
-- githena.dev (unreachable/transport error — site down or DNS blocked).
-
----
-
-*Sources: codebase analysis (src/data/githena.ts, site.ts, layout.tsx, page.tsx, etc.), websearch queries "githena", "GitHub portfolio sync", "AI GitHub command center", "github repository manager", "nextjs react portfolio github api" (2026-12-25).*
+## Observations
+- Brand "Githena" is consistently indexed at githena.dev and linked to LinkedIn (linkedin.com/company/githena) and Twitter (@githena_dev).
+- No public GitHub organization named Githena; brand appears as product name only.
+- Robots.txt explicitly allows crawlers on `/`, search engines, AI bots; disallows `/api/`, `/_next/`, `/contact?email=`.
